@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "Liquidity Compass",
+    "subtitle": "Built with Zara",
+    "description": "Liquidity Compass is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://bd9abf63546540b6a2baedd44de27a89-klyz.vercel.app",
+    "splashImageUrl": "https://bd9abf63546540b6a2baedd44de27a89-klyz.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://bd9abf63546540b6a2baedd44de27a89-klyz.vercel.app/image.png",
+    "tagline": "Liquidity Compass",
+    "screenshotUrls": [
+      "https://bd9abf63546540b6a2baedd44de27a89-klyz.vercel.app/screenshot.png",
+      "https://bd9abf63546540b6a2baedd44de27a89-klyz.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://bd9abf63546540b6a2baedd44de27a89-klyz.vercel.app/api/webhook"
+  }
+}
