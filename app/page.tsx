@@ -7,6 +7,7 @@ import { MetricCard } from '@/components/MetricCard';
 import { LiquidityHeatmap } from '@/components/LiquidityHeatmap';
 import { AlertPanel } from '@/components/AlertPanel';
 import { TradingChart } from '@/components/TradingChart';
+import { PaymentPanel } from '@/components/PaymentPanel';
 import { generateMockData } from '@/lib/utils';
 import { DashboardMetric, ChartDataPoint } from '@/lib/types';
 import { Search, Plus, Filter, RefreshCw } from 'lucide-react';
@@ -190,6 +191,9 @@ export default function Dashboard() {
             />
           </div>
         </div>
+
+        {/* X402 Payment Panel */}
+        <PaymentPanel />
 
         {/* Liquidity Heatmap */}
         {currentAsset && (
