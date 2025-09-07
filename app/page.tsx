@@ -105,50 +105,55 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-gradient">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gradient">
               Liquidity Compass
             </h1>
-            <p className="text-text-secondary">
+            <p className="text-sm sm:text-base text-text-secondary">
               Navigate crypto markets with real-time liquidity insights
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2 xs:gap-3">
             <button
               onClick={handleRefresh}
               disabled={isLoading}
-              className="btn-outline flex items-center gap-2"
+              className="btn-outline flex items-center justify-center gap-2 touch-manipulation"
+              aria-label={isLoading ? 'Refreshing data...' : 'Refresh data'}
             >
               <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-              Refresh
+              <span className="xs:inline">Refresh</span>
             </button>
-            <button className="btn-primary flex items-center gap-2">
+            <button 
+              className="btn-primary flex items-center justify-center gap-2 touch-manipulation"
+              aria-label="Add new asset to watchlist"
+            >
               <Plus className="h-4 w-4" />
-              Add Asset
+              <span className="xs:inline">Add Asset</span>
             </button>
           </div>
         </div>
 
         {/* Metrics Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {dashboardMetrics.map((metric, index) => (
             <MetricCard key={index} metric={metric} />
           ))}
         </div>
 
         {/* Asset Selector */}
-        <div className="glass-card p-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="glass-card p-3 sm:p-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-secondary" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-text-secondary pointer-events-none" />
               <select
                 value={selectedAsset}
                 onChange={(e) => setSelectedAsset(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-bg border border-border rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+                className="input-field pl-10 pr-4 py-3 w-full appearance-none bg-input"
+                aria-label="Select asset to analyze"
               >
                 {mockData.assets.map((asset) => (
                   <option key={asset.symbol} value={asset.symbol}>
@@ -159,18 +164,21 @@ export default function Dashboard() {
             </div>
             
             <div className="flex items-center gap-2">
-              <button className="btn-outline flex items-center gap-2">
+              <button 
+                className="btn-outline flex items-center gap-2 touch-manipulation"
+                aria-label="Open filter options"
+              >
                 <Filter className="h-4 w-4" />
-                Filter
+                <span className="hidden xs:inline">Filter</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
           {/* Chart - Takes 2 columns on xl screens */}
-          <div className="xl:col-span-2">
+          <div className="xl:col-span-2 order-1">
             {currentAsset && (
               <TradingChart
                 data={chartData}
@@ -182,7 +190,7 @@ export default function Dashboard() {
           </div>
 
           {/* Alerts Panel */}
-          <div>
+          <div className="order-2 xl:order-2">
             <AlertPanel
               alerts={mockData.alerts}
               onDismiss={handleAlertDismiss}
@@ -193,50 +201,64 @@ export default function Dashboard() {
 
         {/* Liquidity Heatmap */}
         {currentAsset && (
-          <LiquidityHeatmap
-            venues={currentAsset.liquidity.venues}
-            asset={currentAsset.symbol}
-          />
+          <div className="order-3">
+            <LiquidityHeatmap
+              venues={currentAsset.liquidity.venues}
+              asset={currentAsset.symbol}
+            />
+          </div>
         )}
 
         {/* Quick Actions */}
-        <div className="glass-card p-6">
-          <h3 className="text-xl font-semibold text-text-primary mb-4">
+        <div className="glass-card p-4 sm:p-6 order-4">
+          <h3 className="text-lg sm:text-xl font-semibold text-text-primary mb-3 sm:mb-4">
             Quick Actions
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <button className="btn-outline text-left p-4">
-              <div className="font-medium text-text-primary mb-1">
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <button 
+              className="btn-outline text-left p-3 sm:p-4 touch-manipulation group hover:scale-[1.02] transition-transform"
+              aria-label="Optimize trading route"
+            >
+              <div className="font-medium text-text-primary mb-1 group-hover:text-primary transition-colors">
                 Optimize Route
               </div>
-              <div className="text-sm text-text-secondary">
+              <div className="text-xs sm:text-sm text-text-secondary">
                 Find best execution path
               </div>
             </button>
             
-            <button className="btn-outline text-left p-4">
-              <div className="font-medium text-text-primary mb-1">
+            <button 
+              className="btn-outline text-left p-3 sm:p-4 touch-manipulation group hover:scale-[1.02] transition-transform"
+              aria-label="Create price or liquidity alert"
+            >
+              <div className="font-medium text-text-primary mb-1 group-hover:text-primary transition-colors">
                 Set Alert
               </div>
-              <div className="text-sm text-text-secondary">
+              <div className="text-xs sm:text-sm text-text-secondary">
                 Create price/liquidity alert
               </div>
             </button>
             
-            <button className="btn-outline text-left p-4">
-              <div className="font-medium text-text-primary mb-1">
+            <button 
+              className="btn-outline text-left p-3 sm:p-4 touch-manipulation group hover:scale-[1.02] transition-transform"
+              aria-label="Find yield opportunities"
+            >
+              <div className="font-medium text-text-primary mb-1 group-hover:text-primary transition-colors">
                 Find Yield
               </div>
-              <div className="text-sm text-text-secondary">
+              <div className="text-xs sm:text-sm text-text-secondary">
                 Discover opportunities
               </div>
             </button>
             
-            <button className="btn-outline text-left p-4">
-              <div className="font-medium text-text-primary mb-1">
+            <button 
+              className="btn-outline text-left p-3 sm:p-4 touch-manipulation group hover:scale-[1.02] transition-transform"
+              aria-label="Analyze risk factors"
+            >
+              <div className="font-medium text-text-primary mb-1 group-hover:text-primary transition-colors">
                 Analyze Risk
               </div>
-              <div className="text-sm text-text-secondary">
+              <div className="text-xs sm:text-sm text-text-secondary">
                 Risk assessment tools
               </div>
             </button>
